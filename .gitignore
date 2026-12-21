@@ -1,0 +1,49 @@
+# Python virtual environments
+.venv/
+venv/
+ENV/
+env/
+
+# Environment variables & secrets
+.env
+.env.*
+!.env.example
+backend/credentials/
+*.credentials.json
+
+# Python bytecode & caches
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Django artifacts
+*.sqlite3
+db.sqlite3
+backend/media/*
+!backend/media/.gitkeep
+backend/staticfiles/
+backend/logs/
+*.log
+
+# Celery
+celerybeat-schedule*
+celerybeat.pid
+
+# Node / Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/build/
+frontend/.vite/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# IDEs & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

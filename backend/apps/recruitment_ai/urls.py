@@ -1,0 +1,87 @@
+"""URL routes for the Recruitment AI Assistant & CV Sorting Engine."""
+
+from django.urls import path
+
+from apps.recruitment_ai.views import (
+    CandidateAskView,
+    CandidateAssessmentDetailView,
+    CandidateCompareView,
+    CandidateJDFitView,
+    ConversationDetailView,
+    ConversationMessageCreateView,
+    ConversationResultListView,
+    SearchResultSetDetailView,
+    SearchSessionRerunView,
+    SearchSessionUpdateView,
+    WorkspaceAnalyzeJDView,
+    WorkspaceCohortSummaryView,
+    WorkspaceConversationListCreateView,
+)
+
+urlpatterns = [
+    path(
+        "workspaces/<uuid:workspace_id>/analyze-jd/",
+        WorkspaceAnalyzeJDView.as_view(),
+        name="ai-workspace-analyze-jd",
+    ),
+    path(
+        "workspaces/<uuid:workspace_id>/cohort-summary/",
+        WorkspaceCohortSummaryView.as_view(),
+        name="ai-workspace-cohort-summary",
+    ),
+    path(
+        "workspaces/<uuid:workspace_id>/conversations/",
+        WorkspaceConversationListCreateView.as_view(),
+        name="ai-workspace-conversations",
+    ),
+    path(
+        "conversations/<uuid:pk>/",
+        ConversationDetailView.as_view(),
+        name="ai-conversation-detail",
+    ),
+    path(
+        "conversations/<uuid:pk>/message/",
+        ConversationMessageCreateView.as_view(),
+        name="ai-conversation-message",
+    ),
+    path(
+        "conversations/<uuid:pk>/results/",
+        ConversationResultListView.as_view(),
+        name="ai-conversation-results",
+    ),
+    path(
+        "search-sessions/<uuid:pk>/",
+        SearchSessionUpdateView.as_view(),
+        name="ai-search-session-update",
+    ),
+    path(
+        "search-sessions/<uuid:pk>/rerun/",
+        SearchSessionRerunView.as_view(),
+        name="ai-search-session-rerun",
+    ),
+    path(
+        "results/<uuid:pk>/",
+        SearchResultSetDetailView.as_view(),
+        name="ai-result-set-detail",
+    ),
+    path(
+        "candidates/<uuid:pk>/assessment/",
+        CandidateAssessmentDetailView.as_view(),
+        name="ai-candidate-assessment",
+    ),
+    path(
+        "candidates/<uuid:pk>/jd-fit/",
+        CandidateJDFitView.as_view(),
+        name="ai-candidate-jd-fit",
+    ),
+    path(
+        "candidates/<uuid:pk>/ask/",
+        CandidateAskView.as_view(),
+        name="ai-candidate-ask",
+    ),
+    path(
+        "candidates/compare/",
+        CandidateCompareView.as_view(),
+        name="ai-candidates-compare",
+    ),
+]

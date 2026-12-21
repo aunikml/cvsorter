@@ -1,0 +1,28 @@
+# Core Web Framework & API
+Django>=5.1
+djangorestframework>=3.15
+django-cors-headers>=4.6
+drf-spectacular>=0.28
+python-dotenv>=1.0
+
+# Database (PostgreSQL + pgvector)
+psycopg[binary]>=3.2
+pgvector>=0.3
+
+# Asynchronous Task Processing
+celery>=5.4
+redis>=5.2
+
+# Document Extraction & OCR Foundation
+PyMuPDF>=1.25
+python-docx>=1.1
+pytesseract>=0.3.13
+Pillow>=11.0
+filetype>=1.2
+
+# Gemini API Integration Foundation
+google-genai>=1.0
+
+# Google Drive API Integration
+google-api-python-client>=2.150
+google-auth-oauthlib>=1.2
