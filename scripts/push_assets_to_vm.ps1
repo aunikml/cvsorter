@@ -55,8 +55,10 @@ if [[ -d "$TMPD/cvs" ]]; then
 fi
 if [[ -f "$TMPD/data_fixture.json" ]]; then
   cd __REMOTE_APP_DIR__/backend
+  __REMOTE_APP_DIR__/.venv/bin/python manage.py migrate --noinput
   __REMOTE_APP_DIR__/.venv/bin/python manage.py loaddata "$TMPD/data_fixture.json"
-  echo "[assets] data_fixture.json loaded into PostgreSQL"
+  __REMOTE_APP_DIR__/.venv/bin/python manage.py reset_sequences
+  echo "[assets] data_fixture.json loaded into PostgreSQL (sequences reset)"
 fi
 '@
 

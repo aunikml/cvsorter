@@ -87,7 +87,9 @@ EOF
 chmod 440 /etc/sudoers.d/cv-intelligence-deploy
 visudo -cf /etc/sudoers.d/cv-intelligence-deploy >/dev/null
 systemctl daemon-reload
-systemctl enable postgresql redis-server nginx cv-backend cv-celery
+systemctl enable postgresql redis-server nginx
+systemctl enable --now postgresql redis-server nginx
+systemctl enable cv-backend cv-celery
 
 echo "[provision] installing Nginx site for ${DOMAIN}"
 sed "s/__DOMAIN__/${DOMAIN}/g" "${APP_DIR}/deploy/nginx/cv-intelligence.conf" > /etc/nginx/sites-available/cv-intelligence
@@ -101,15 +103,14 @@ cat <<EOF
 
 [provision] Provisioning complete. Next steps:
 
-  1. Create PostgreSQL role/database and pgvector extension:
-       sudo -u postgres psql -c "CREATE USER cv_app WITH PASSWORD '<db-password>';"
-       sudo -u postgres psql -c "CREATE DATABASE cv_intelligence OWNER cv_app;"
-       sudo -u postgres psql -d cv_intelligence -c "CREATE EXTENSION IF NOT EXISTS vector;"
+  1. Create PostgreSQL role/database and pgvector extension (one command):
+       sudo DB_PASSWORD='<db-password>' bash ${APP_DIR}/deploy/setup_postgres.sh
 
   2. Create the environment file:
        sudo -u ${APP_USER} cp ${APP_DIR}/deploy/env.production.example ${APP_DIR}/backend/.env
        sudo chmod 600 ${APP_DIR}/backend/.env
        # edit ${APP_DIR}/backend/.env (domain, secret key, DB password, Gemini key)
+       # Keep DB_PASSWORD identical to the password used in step 1.
        # copy Google service-account JSON to ${ETC_DIR}/google-drive-sa.json (chmod 640, root:${APP_USER})
 
   3. Initialise the database and static files:
@@ -122,6 +123,7 @@ cat <<EOF
   4. Copy existing CVs + data from your dev machine (from the project root):
        powershell -NoProfile -ExecutionPolicy Bypass -File scripts\export_vm_assets.ps1
        powershell -NoProfile -ExecutionPolicy Bypass -File scripts\push_assets_to_vm.ps1 -VmHost <VM_IP_OR_DNS> -KeyPath <ssh-key>
+       # the push script runs migrate, loaddata and resets PostgreSQL sequences
 
   5. Start services and enable HTTPS:
        sudo systemctl start cv-backend cv-celery

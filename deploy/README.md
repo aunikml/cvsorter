@@ -21,7 +21,13 @@ The script:
 
 ## 2. Configure database, secrets and Google credentials
 
-Create the PostgreSQL role/database and pgvector extension:
+Run the PostgreSQL bootstrap script (creates/updates the `cv_app` role, creates the `cv_intelligence` database owned by it, and enables the `vector` extension as the `postgres` superuser):
+
+```bash
+sudo DB_PASSWORD='<db-password>' bash /opt/cv-intelligence/deploy/setup_postgres.sh
+```
+
+Optional overrides: `DB_NAME=... DB_USER=... ENV_FILE=...`. If `DB_PASSWORD` is omitted, the script reads it from `/opt/cv-intelligence/backend/.env` (create the `.env` first in that case). The manual equivalent is:
 
 ```bash
 sudo -u postgres psql -c "CREATE USER cv_app WITH PASSWORD '<db-password>';"
@@ -37,7 +43,7 @@ sudo chmod 600 /opt/cv-intelligence/backend/.env
 sudo -u cvapp nano /opt/cv-intelligence/backend/.env
 ```
 
-Set at minimum: `DJANGO_SECRET_KEY`, `DJANGO_ALLOWED_HOSTS`, `CORS_ALLOWED_ORIGINS`, `CSRF_TRUSTED_ORIGINS`, `DB_PASSWORD`, `GEMINI_API_KEY`, and `MEDIA_ROOT=/var/lib/cv-intelligence/media`.
+Set at minimum: `DJANGO_SECRET_KEY`, `DJANGO_ALLOWED_HOSTS` (domain and/or VM public IP, comma-separated), `CORS_ALLOWED_ORIGINS`, `CSRF_TRUSTED_ORIGINS`, `DB_PASSWORD` (same as the one used in `setup_postgres.sh`), `GEMINI_API_KEY`, and `MEDIA_ROOT=/var/lib/cv-intelligence/media`. Keep `DEBUG=False` and `SECURE_SSL_REDIRECT=False` until HTTPS is active.
 
 Google Drive (optional): copy the service-account JSON to `/etc/cv-intelligence/google-drive-sa.json` and run:
 
@@ -68,23 +74,29 @@ From the development machine (project root `D:\cv_sort\cv-intelligence`):
 #   - data_fixture.json : workspaces, candidates, documents, extracted content, chunks/embeddings, conversations, etc.
 powershell -NoProfile -ExecutionPolicy Bypass -File scripts\export_vm_assets.ps1
 
-# Upload + extract CVs into /var/lib/cv-intelligence/media/cvs and load data into PostgreSQL
+# Upload + extract CVs into /var/lib/cv-intelligence/media/cvs,
+# run migrate/loaddata and reset PostgreSQL sequences:
 powershell -NoProfile -ExecutionPolicy Bypass -File scripts\push_assets_to_vm.ps1 -VmHost <VM_IP_OR_DNS> -VmUser cvapp -KeyPath <path-to-ssh-key>
 ```
+
+The push script runs `manage.py migrate`, `manage.py loaddata` and then `manage.py reset_sequences` on the VM so PostgreSQL ID sequences continue after the fixture's explicit primary keys (otherwise creating new users/rows later fails with duplicate-key errors).
 
 Options:
 - `powershell -NoProfile -ExecutionPolicy Bypass -File scripts\export_vm_assets.ps1 -SkipData` → CV files only (no database fixture)
 - `powershell -NoProfile -ExecutionPolicy Bypass -File scripts\export_vm_assets.ps1 -SkipMedia` → data fixture only
-- The fixture is intended for the initial import on a fresh database. Re-running `loaddata` updates existing primary keys; for an already-live server, back up PostgreSQL instead (`pg_dump`).
+- The fixture is intended for the initial import on a fresh database. Re-running `loaddata` updates existing primary keys; for an already-live server, back up PostgreSQL instead (`pg_dump`). If you ever load a fixture manually, run `cd /opt/cv-intelligence/backend && sudo -u cvapp ../.venv/bin/python manage.py reset_sequences` afterwards.
 
 ## 5. Start services and enable HTTPS
 
 ```bash
-sudo systemctl start cv-backend cv-celery
-sudo systemctl status cv-backend cv-celery
+sudo systemctl enable --now postgresql redis-server nginx
+sudo systemctl enable --now cv-backend cv-celery
+sudo systemctl status cv-backend cv-celery --no-pager
 sudo apt install -y certbot python3-certbot-nginx
 sudo certbot --nginx -d cv.example.com
 ```
+
+> `deploy/provision_vm.sh` already enables and starts PostgreSQL, Redis and Nginx; the commands above are safe to re-run.
 
 After TLS works, set `SECURE_SSL_REDIRECT=True` in `/opt/cv-intelligence/backend/.env` and run `sudo systemctl restart cv-backend`.
 
@@ -94,7 +106,7 @@ Open only SSH, 80 and 443 in the VM firewall; PostgreSQL, Redis and Gunicorn are
 
 Workflow: `.github/workflows/ci-cd.yml`
 
-- **CI** on every push/PR: backend tests (SQLite test profile) + frontend production build.
+- **CI** on every push/PR: backend tests (SQLite test profile), PostgreSQL + pgvector migration check (`migrate` + `reset_sequences` against `pgvector/pgvector:pg16`), and frontend production build.
 - **CD** on push to `main` after CI passes: SSHes into the VM and runs `/opt/cv-intelligence/deploy/deploy.sh` (git pull, pip install, migrate, collectstatic, npm build, restart services).
 
 Add these repository secrets under **GitHub → Settings → Secrets and variables → Actions**:
@@ -115,7 +127,13 @@ sudo -u cvapp mkdir -p /home/cvapp/.ssh
 
 ## 7. Operations
 
-- **Backups:** `pg_dump -U cv_app cv_intelligence | gzip > backup.sql.gz` and back up `/var/lib/cv-intelligence/media/`.
+- **Backups:** `sudo -u postgres pg_dump cv_intelligence | gzip > backup.sql.gz` and back up `/var/lib/cv-intelligence/media/`.
 - **Logs:** `journalctl -u cv-backend -f`, `journalctl -u cv-celery -f`, `/opt/cv-intelligence/backend/logs/`.
-- **Updates:** merge/push to `main`; GitHub Actions deploys automatically (or run `bash /opt/cv-intelligence/deploy/deploy.sh` on the VM).
+- **Updates:** merge/push to `main`; GitHub Actions deploys automatically (or run `bash /opt/cv-intelligence/deploy/deploy.sh` on the VM as `cvapp`).
 - **Protected CV files:** `/media/` is intentionally not exposed by Nginx; downloads go through authenticated `/api/documents/<id>/download/`.
+- **PostgreSQL sequences after fixture import:** `cd /opt/cv-intelligence/backend && sudo -u cvapp ../.venv/bin/python manage.py reset_sequences`. Only needed after `loaddata` (the push script runs it automatically).
+- **Troubleshooting:**
+  - `extension "vector" is not installed/available`: run `deploy/provision_vm.sh` (installs pgvector) and `sudo DB_PASSWORD='...' bash deploy/setup_postgres.sh`.
+  - `permission denied for schema public` during `migrate`: run `setup_postgres.sh` (grants schema privileges and database ownership).
+  - 400/CSRF errors or `DisallowedHost`: verify `DJANGO_ALLOWED_HOSTS`, `CORS_ALLOWED_ORIGINS` and `CSRF_TRUSTED_ORIGINS` match the public URL and restart `cv-backend`.
+  - 502 from Nginx: check `journalctl -u cv-backend -n 100 --no-pager` and `/opt/cv-intelligence/backend/logs/application.log`.
