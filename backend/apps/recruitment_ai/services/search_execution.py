@@ -122,7 +122,7 @@ class SearchExecutionService:
         jd_analysis = jd_analysis or JDAnalyzerService.get_or_analyze(session.workspace)
         effective_criteria = criteria or cls.resolve_criteria(session, jd_analysis)
         limit = clamp_result_limit(session.result_limit)
-        jd_context = session.base_jd or session.workspace.job_description
+        jd_context = session.base_jd or session.workspace.effective_job_description
         result_set, _usage = cls.execute(
             session=session,
             criteria=effective_criteria,

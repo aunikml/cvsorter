@@ -4,6 +4,7 @@ import {
   Alert,
   Box,
   Button,
+  Chip,
   Dialog,
   DialogActions,
   DialogContent,
@@ -32,12 +33,13 @@ import StatCard from '../components/StatCard';
 import StatusChip from '../components/StatusChip';
 import WorkspaceCVCollection from '../components/WorkspaceCVCollection';
 import WorkspaceFormDialog from '../components/WorkspaceFormDialog';
+import WorkspaceJobDescriptionEditor from '../components/WorkspaceJobDescriptionEditor';
 import WorkspaceUploadTabs from '../components/WorkspaceUploadTabs';
 import RecruitmentBotTab from '../components/RecruitmentBotTab';
 import { useAuth } from '../context/AuthContext';
 import { workspaceService } from '../services/api';
 
-const VALID_SECTIONS = new Set(['overview', 'collection', 'bot']);
+const VALID_SECTIONS = new Set(['overview', 'job-description', 'collection', 'bot']);
 
 export default function WorkspaceDetailPage() {
   const { id, section } = useParams();
@@ -251,19 +253,55 @@ export default function WorkspaceDetailPage() {
                 {workspace.description || 'No additional workspace notes provided.'}
               </Typography>
 
-              {workspace.job_description && (
+              {(workspace.expanded_job_description || workspace.job_description) && (
                 <>
                   <Divider sx={{ my: 2 }} />
-                  <Typography variant="subtitle2" sx={{ mb: 0.75 }}>
-                    Job Description
-                  </Typography>
+                  <Stack
+                    direction={{ xs: 'column', sm: 'row' }}
+                    justifyContent="space-between"
+                    alignItems={{ xs: 'flex-start', sm: 'center' }}
+                    spacing={1}
+                    sx={{ mb: 0.75 }}
+                  >
+                    <Stack direction="row" spacing={1} alignItems="center">
+                      <Typography variant="subtitle2">Job Description</Typography>
+                      {workspace.expanded_job_description && (
+                        <Chip
+                          size="small"
+                          color="primary"
+                          variant="outlined"
+                          label="AI-Expanded"
+                          sx={{ height: 20, fontWeight: 600 }}
+                        />
+                      )}
+                    </Stack>
+                    <Button
+                      size="small"
+                      variant="text"
+                      onClick={() => navigate(`/workspaces/${id}/job-description`)}
+                    >
+                      View / Edit Job Description
+                    </Button>
+                  </Stack>
                   <Typography variant="body2" sx={{ whiteSpace: 'pre-wrap' }}>
-                    {workspace.job_description}
+                    {(() => {
+                      const jdText =
+                        workspace.expanded_job_description || workspace.job_description || '';
+                      return jdText.length > 900 ? `${jdText.slice(0, 900)}…` : jdText;
+                    })()}
                   </Typography>
                 </>
               )}
             </Paper>
           </Stack>
+        )}
+
+        {section === 'job-description' && (
+          <WorkspaceJobDescriptionEditor
+            workspace={workspace}
+            canEdit={canEditWs}
+            onUpdated={triggerRefresh}
+          />
         )}
 
         {section === 'collection' && (

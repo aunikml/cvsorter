@@ -20,6 +20,7 @@ from rest_framework.test import APITestCase
 from apps.documents.google_drive_service import DriveAccessDeniedError, DriveFilePayload
 from apps.documents.models import Document, ProcessingStatus
 from apps.embeddings.models import CVChunk
+from apps.recruitment_ai.services.gemini_client import GeminiCallResult
 from apps.workspaces.models import RecruitmentWorkspace
 
 
@@ -57,9 +58,19 @@ class Phase2WorkspaceIntegrationTests(APITestCase):
         self.media_override.disable()
         self.temp_media.cleanup()
 
+    @patch(
+        "apps.recruitment_ai.services.gemini_client.GeminiClientService.generate_json",
+        return_value=GeminiCallResult(text="", parsed_json=None, used_fallback=True),
+    )
+    @patch(
+        "apps.recruitment_ai.services.gemini_client.GeminiClientService.generate_text",
+        return_value=GeminiCallResult(text="", parsed_json=None, used_fallback=True),
+    )
     @patch("apps.processing.tasks.process_document_task.delay")
     @patch("apps.embeddings.services.EmbeddingService.generate_embedding")
-    def test_full_phase2_workspace_and_ingestion_flows(self, mock_embed, mock_delay):
+    def test_full_phase2_workspace_and_ingestion_flows(
+        self, mock_embed, mock_delay, mock_gemini_text, mock_gemini_json
+    ):
         from apps.processing.services import DocumentProcessingService
 
         mock_embed.return_value = [0.05] * 768
@@ -67,18 +78,20 @@ class Phase2WorkspaceIntegrationTests(APITestCase):
             doc_id, force_reembed=force_reembed
         )
 
-        # 1. Create recruitment workspace
+        # 1. Create recruitment workspace (job description is mandatory and AI-expanded)
         ws_resp = self.client.post(
             "/api/workspaces/",
             {
                 "workspace_name": "Recruitment of Programme Manager",
                 "job_title": "Programme Manager",
                 "department": "Education",
+                "job_description": "Lead education programmes, manage budgets and partner teams.",
                 "status": "active",
             },
             format="json",
         )
-        self.assertEqual(ws_resp.status_code, 201)
+        self.assertEqual(ws_resp.status_code, 201, ws_resp.data)
+        self.assertTrue(ws_resp.data["expanded_job_description"])
         ws_id = ws_resp.data["id"]
 
         # 2. Upload one PDF CV
@@ -297,3 +310,124 @@ class Phase2WorkspaceIntegrationTests(APITestCase):
         del_resp = self.client.delete(f"/api/documents/{alice_doc_id}/")
         self.assertEqual(del_resp.status_code, 200)
         self.assertEqual(CVChunk.objects.filter(document_id=alice_doc_id).count(), 0)
+
+
+@override_settings(REQUIRE_API_AUTH=False, CELERY_TASK_ALWAYS_EAGER=True, GEMINI_API_KEY="")
+class WorkspaceJobDescriptionFlowTests(APITestCase):
+    def test_job_description_is_mandatory_on_workspace_creation(self):
+        missing = self.client.post(
+            "/api/workspaces/",
+            {
+                "workspace_name": "No JD Workspace",
+                "job_title": "Analyst",
+                "department": "Operations",
+                "status": "active",
+            },
+            format="json",
+        )
+        self.assertEqual(missing.status_code, 400)
+        self.assertIn("job_description", missing.data)
+
+        blank = self.client.post(
+            "/api/workspaces/",
+            {
+                "workspace_name": "Blank JD Workspace",
+                "job_title": "Analyst",
+                "department": "Operations",
+                "job_description": "   ",
+                "status": "active",
+            },
+            format="json",
+        )
+        self.assertEqual(blank.status_code, 400)
+        self.assertIn("job_description", blank.data)
+
+    def test_create_expands_jd_and_sidebar_edits_drive_sorter_context(self):
+        from apps.recruitment_ai.services.jd_analyzer import JDAnalyzerService
+
+        raw_jd = "Lead education programmes, manage budgets and partner teams."
+        create_resp = self.client.post(
+            "/api/workspaces/",
+            {
+                "workspace_name": "Programme Manager Intake",
+                "job_title": "Programme Manager",
+                "department": "Education",
+                "job_description": raw_jd,
+                "description": "Five-year donor-funded education programme.",
+                "status": "active",
+            },
+            format="json",
+        )
+        self.assertEqual(create_resp.status_code, 201, create_resp.data)
+        expanded = create_resp.data["expanded_job_description"]
+        self.assertTrue(expanded)
+        self.assertGreater(len(expanded), len(raw_jd))
+        self.assertIn("Programme Manager", expanded)
+        self.assertIn("## Key Responsibilities", expanded)
+        self.assertIn("## Screening & Evaluation Focus", expanded)
+
+        workspace = RecruitmentWorkspace.objects.get(pk=create_resp.data["id"])
+        self.assertEqual(workspace.job_description, raw_jd)
+        self.assertEqual(workspace.expanded_job_description, expanded)
+
+        # JD analysis uses the expanded JD (so the sorter bot gets the richer context)
+        analysis = JDAnalyzerService.get_or_analyze(workspace)
+        self.assertEqual(analysis.raw_jd_snapshot, expanded)
+        old_hash = analysis.jd_hash
+
+        # Sidebar editor saves manual edits to expanded_job_description
+        edited_jd = (
+            "# Programme Manager\n\n"
+            "## Key Responsibilities\n"
+            "Manage teacher training, donor reporting, and programme monitoring."
+        )
+        patch_resp = self.client.patch(
+            f"/api/workspaces/{workspace.id}/",
+            {"expanded_job_description": edited_jd},
+            format="json",
+        )
+        self.assertEqual(patch_resp.status_code, 200, patch_resp.data)
+        self.assertEqual(patch_resp.data["expanded_job_description"], edited_jd)
+        self.assertEqual(patch_resp.data["job_description"], raw_jd)
+
+        workspace.refresh_from_db()
+        self.assertEqual(workspace.effective_job_description, edited_jd)
+        self.assertNotEqual(JDAnalyzerService.compute_jd_hash(workspace), old_hash)
+
+        # Blank manual edits are rejected
+        blank_patch = self.client.patch(
+            f"/api/workspaces/{workspace.id}/",
+            {"expanded_job_description": "   "},
+            format="json",
+        )
+        self.assertEqual(blank_patch.status_code, 400)
+
+        # Regenerate endpoint re-expands from the original inputs
+        regen_resp = self.client.post(
+            f"/api/workspaces/{workspace.id}/expand-job-description/"
+        )
+        self.assertEqual(regen_resp.status_code, 200, regen_resp.data)
+        self.assertTrue(regen_resp.data["expanded_job_description"])
+        self.assertIn("Screening & Evaluation Focus", regen_resp.data["expanded_job_description"])
+
+    @override_settings(GEMINI_API_KEY="mock-key")
+    @patch("apps.recruitment_ai.services.gemini_client.GeminiClientService.generate_text")
+    def test_expansion_prefers_ai_output_when_gemini_available(self, mock_generate_text):
+        from apps.recruitment_ai.services.jd_expansion import JDExpansionService
+
+        ai_text = ("# AI Expanded JD\n\n## Role Overview\n" + "Detailed role context. " * 6).strip()
+        mock_generate_text.return_value = GeminiCallResult(
+            text=ai_text,
+            model_name="gemini-2.5-flash",
+            usage_dict={"total_tokens": 100},
+        )
+        workspace = RecruitmentWorkspace.objects.create(
+            workspace_name="AI Expansion Workspace",
+            job_title="Data Analyst",
+            department="Analytics",
+            job_description="Analyze data and build dashboards.",
+        )
+        expanded = JDExpansionService.expand(workspace, save=True)
+        self.assertEqual(expanded, ai_text)
+        workspace.refresh_from_db()
+        self.assertEqual(workspace.expanded_job_description, ai_text)

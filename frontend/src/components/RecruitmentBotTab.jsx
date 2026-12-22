@@ -1418,7 +1418,7 @@ export default function RecruitmentBotTab({ workspace }) {
 
             <Typography variant="caption" color="text.secondary" display="block" sx={{ mb: 1.5 }}>
               {jdAnalysis?.analyzed_data?.role_summary ||
-                workspace.job_description?.slice(0, 260) ||
+                (workspace.expanded_job_description || workspace.job_description)?.slice(0, 260) ||
                 `${workspace.job_title} (${workspace.department})`}
             </Typography>
 

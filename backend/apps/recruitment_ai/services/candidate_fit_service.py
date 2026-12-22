@@ -233,7 +233,7 @@ class CandidateFitService:
         cohort_meta: dict[str, Any],
     ) -> tuple[dict[str, Any], dict[str, Any], str]:
         jd_text = (
-            workspace.job_description
+            workspace.effective_job_description
             or f"{workspace.job_title} ({workspace.department}). {workspace.description}".strip()
         )
         prompt = render_prompt(
@@ -379,7 +379,7 @@ class CandidateFitService:
             cls.get_markdown_for_document(candidate, doc)
         )
         jd_text = (
-            workspace.job_description
+            workspace.effective_job_description
             or f"{workspace.job_title} ({workspace.department}). {workspace.description}".strip()
         )
 

@@ -109,7 +109,7 @@ class JDAnalyzerService:
             [
                 (workspace.job_title or "").strip(),
                 (workspace.department or "").strip(),
-                (workspace.job_description or "").strip(),
+                workspace.effective_job_description,
             ]
         )
         return hashlib.sha256(payload.encode("utf-8")).hexdigest()
@@ -138,7 +138,7 @@ class JDAnalyzerService:
             if cached:
                 return cached
 
-        jd_text = (workspace.job_description or "").strip() or (
+        jd_text = workspace.effective_job_description or (
             f"Position: {workspace.job_title}\n"
             f"Department: {workspace.department}\n"
             f"Overview: {workspace.description or workspace.workspace_name}"

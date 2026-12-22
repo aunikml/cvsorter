@@ -30,6 +30,12 @@ class RecruitmentWorkspace(models.Model):
     job_title = models.CharField(max_length=255, db_index=True)
     department = models.CharField(max_length=255, db_index=True)
     job_description = models.TextField(blank=True)
+    expanded_job_description = models.TextField(
+        blank=True,
+        help_text=(
+            "AI-expanded and recruiter-editable job description used by the AI sorter bot."
+        ),
+    )
     description = models.TextField(blank=True)
     reference_number = models.CharField(
         max_length=64,
@@ -61,6 +67,11 @@ class RecruitmentWorkspace(models.Model):
             models.Index(fields=["status", "-created_at"], name="idx_ws_status_created"),
             models.Index(fields=["is_deleted", "-created_at"], name="idx_ws_active_created"),
         ]
+
+    @property
+    def effective_job_description(self) -> str:
+        """JD text used by AI analysis/sorting: expanded/edited version when available."""
+        return (self.expanded_job_description or "").strip() or (self.job_description or "").strip()
 
     def __str__(self) -> str:
         return f"{self.workspace_name} [{self.reference_number}]"

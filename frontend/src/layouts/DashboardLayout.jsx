@@ -29,6 +29,7 @@ import ManageAccountsOutlinedIcon from '@mui/icons-material/ManageAccountsOutlin
 import DescriptionOutlinedIcon from '@mui/icons-material/DescriptionOutlined';
 import FolderSharedOutlinedIcon from '@mui/icons-material/FolderSharedOutlined';
 import AutoAwesomeOutlinedIcon from '@mui/icons-material/AutoAwesomeOutlined';
+import ArticleOutlinedIcon from '@mui/icons-material/ArticleOutlined';
 import SpaceDashboardOutlinedIcon from '@mui/icons-material/SpaceDashboardOutlined';
 import LogoutOutlinedIcon from '@mui/icons-material/LogoutOutlined';
 
@@ -122,6 +123,12 @@ export default function DashboardLayout() {
           label: 'Overview',
           path: `/workspaces/${workspaceId}/overview`,
           icon: <SpaceDashboardOutlinedIcon fontSize="small" />,
+        },
+        {
+          key: 'job-description',
+          label: 'Job Description',
+          path: `/workspaces/${workspaceId}/job-description`,
+          icon: <ArticleOutlinedIcon fontSize="small" />,
         },
         {
           key: 'collection',

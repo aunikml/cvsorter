@@ -3,9 +3,11 @@
 import logging
 
 from django.db.models import Q
+from django.shortcuts import get_object_or_404
 from drf_spectacular.utils import OpenApiParameter, extend_schema
 from rest_framework import generics, status
 from rest_framework.response import Response
+from rest_framework.views import APIView
 
 from apps.accounts.permissions import (
     IsRecruiterWriteOrViewerRead,
@@ -15,6 +17,18 @@ from apps.workspaces.serializers import RecruitmentWorkspaceSerializer
 from apps.workspaces.services import WorkspaceService
 
 audit_logger = logging.getLogger("audit")
+
+
+def _schedule_jd_analysis(workspace) -> None:
+    """Best-effort background JD analysis after the JD text is available/changed."""
+    if not workspace.effective_job_description:
+        return
+    try:
+        from apps.recruitment_ai.tasks import analyze_workspace_jd_task
+
+        analyze_workspace_jd_task.delay(str(workspace.id))
+    except Exception:  # noqa: BLE001 - analysis also runs lazily when the sorter is used
+        pass
 
 
 class WorkspaceListCreateView(generics.ListCreateAPIView):
@@ -60,13 +74,14 @@ class WorkspaceListCreateView(generics.ListCreateAPIView):
             else None
         )
         workspace = serializer.save(created_by=creator)
-        if workspace.job_description.strip():
-            try:
-                from apps.recruitment_ai.tasks import analyze_workspace_jd_task
 
-                analyze_workspace_jd_task.delay(str(workspace.id))
-            except Exception:
-                pass
+        # Expand the recruiter's raw job description with AI so it is clear and
+        # structured for the sorter bot (persisted as expanded_job_description).
+        from apps.recruitment_ai.services.jd_expansion import JDExpansionService
+
+        JDExpansionService.expand(workspace, save=True)
+        _schedule_jd_analysis(workspace)
+
         audit_logger.info(
             "Workspace created workspace_id=%s ref=%s user=%s",
             workspace.id,
@@ -97,15 +112,28 @@ class WorkspaceDetailView(generics.RetrieveUpdateDestroyAPIView):
         return super().put(request, *args, **kwargs)
 
     def perform_update(self, serializer):
-        old_jd = serializer.instance.job_description
-        workspace = serializer.save()
-        if workspace.job_description.strip() and workspace.job_description != old_jd:
-            try:
-                from apps.recruitment_ai.tasks import analyze_workspace_jd_task
+        instance = serializer.instance
+        old_original_jd = (instance.job_description or "").strip()
+        old_effective_jd = instance.effective_job_description
+        validated = serializer.validated_data
 
-                analyze_workspace_jd_task.delay(str(workspace.id))
-            except Exception:
-                pass
+        explicit_expanded_edit = "expanded_job_description" in validated
+        job_description_changed = (
+            "job_description" in validated
+            and (validated.get("job_description") or "").strip() != old_original_jd
+        )
+
+        workspace = serializer.save()
+
+        # Re-expand automatically when the original input JD changes, unless the
+        # caller is explicitly saving a manual edit of the expanded JD itself.
+        if job_description_changed and not explicit_expanded_edit:
+            from apps.recruitment_ai.services.jd_expansion import JDExpansionService
+
+            JDExpansionService.expand(workspace, save=True)
+
+        if workspace.effective_job_description != old_effective_jd:
+            _schedule_jd_analysis(workspace)
 
     @extend_schema(tags=["Workspaces"])
     def delete(self, request, *args, **kwargs):
@@ -118,3 +146,25 @@ class WorkspaceDetailView(generics.RetrieveUpdateDestroyAPIView):
             },
             status=status.HTTP_200_OK,
         )
+
+
+class WorkspaceExpandJobDescriptionView(APIView):
+    """Regenerate the AI-expanded job description from the workspace's original inputs."""
+
+    permission_classes = [IsRecruiterWriteOrViewerRead]
+
+    @extend_schema(
+        tags=["Workspaces"],
+        request=None,
+        responses={200: RecruitmentWorkspaceSerializer},
+    )
+    def post(self, request, workspace_id):
+        workspace = get_object_or_404(
+            WorkspaceService.get_annotated_queryset(),
+            pk=workspace_id,
+        )
+        from apps.recruitment_ai.services.jd_expansion import JDExpansionService
+
+        JDExpansionService.expand(workspace, save=True)
+        _schedule_jd_analysis(workspace)
+        return Response(RecruitmentWorkspaceSerializer(workspace).data)

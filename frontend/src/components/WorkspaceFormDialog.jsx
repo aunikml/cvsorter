@@ -51,8 +51,13 @@ export default function WorkspaceFormDialog({
 
   const handleSave = async (event) => {
     event.preventDefault();
-    if (!form.workspace_name.trim() || !form.job_title.trim() || !form.department.trim()) {
-      setError('Workspace Name, Job Title, and Department are required.');
+    if (
+      !form.workspace_name.trim() ||
+      !form.job_title.trim() ||
+      !form.department.trim() ||
+      !form.job_description.trim()
+    ) {
+      setError('Workspace Name, Job Title, Department, and Job Description are required.');
       return;
     }
     setSaving(true);
@@ -61,7 +66,18 @@ export default function WorkspaceFormDialog({
       await onSubmit(form);
       onClose();
     } catch (err) {
-      setError(err?.response?.data?.detail || 'Failed to save recruitment workspace.');
+      const data = err?.response?.data;
+      let message = data?.detail || 'Failed to save recruitment workspace.';
+      if (!data?.detail && data && typeof data === 'object') {
+        const firstKey = Object.keys(data)[0];
+        const firstVal = data[firstKey];
+        if (firstKey) {
+          message = `${firstKey.replaceAll('_', ' ')}: ${
+            Array.isArray(firstVal) ? firstVal[0] : firstVal
+          }`;
+        }
+      }
+      setError(message);
     } finally {
       setSaving(false);
     }
@@ -115,11 +131,18 @@ export default function WorkspaceFormDialog({
               </Select>
             </FormControl>
             <TextField
-              label="Job Description (Optional)"
+              required
+              label="Job Description"
+              placeholder="Paste or write the job description, responsibilities, and requirements..."
               multiline
-              minRows={3}
+              minRows={5}
               value={form.job_description}
               onChange={(e) => setForm({ ...form, job_description: e.target.value })}
+              helperText={
+                initialData
+                  ? 'Required. Changing this source text will regenerate the AI-expanded job description used by the sorter bot.'
+                  : 'Required. The AI will expand this into a clearer, structured job description for the sorter bot.'
+              }
               fullWidth
             />
             <TextField
@@ -137,7 +160,13 @@ export default function WorkspaceFormDialog({
             Cancel
           </Button>
           <Button type="submit" variant="contained" disabled={saving}>
-            {saving ? 'Saving...' : initialData ? 'Save Changes' : 'Create Workspace'}
+            {saving
+              ? initialData
+                ? 'Saving...'
+                : 'Creating & expanding JD...'
+              : initialData
+                ? 'Save Changes'
+                : 'Create Workspace'}
           </Button>
         </DialogActions>
       </form>

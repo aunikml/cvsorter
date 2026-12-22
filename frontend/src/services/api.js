@@ -58,6 +58,12 @@ export const workspaceService = {
     const { data } = await apiClient.patch(`/workspaces/${id}/`, payload);
     return data;
   },
+  expandJobDescription: async (id) => {
+    const { data } = await apiClient.post(`/workspaces/${id}/expand-job-description/`, {}, {
+      timeout: 120000,
+    });
+    return data;
+  },
   deleteWorkspace: async (id) => {
     const { data } = await apiClient.delete(`/workspaces/${id}/`);
     return data;

@@ -11,7 +11,7 @@ from apps.workspaces.models import RecruitmentWorkspace
 User = get_user_model()
 
 
-@override_settings(REQUIRE_API_AUTH=True)
+@override_settings(REQUIRE_API_AUTH=True, GEMINI_API_KEY="")
 class LoginAndRBACTests(APITestCase):
     def setUp(self):
         self.admin = User.objects.create_user(
@@ -130,6 +130,7 @@ class LoginAndRBACTests(APITestCase):
                 "workspace_name": "Data Science",
                 "job_title": "Data Scientist",
                 "department": "Analytics",
+                "job_description": "Build predictive models and analytics dashboards.",
                 "status": "active",
             },
             format="json",

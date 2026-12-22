@@ -24,6 +24,7 @@ class RecruitmentWorkspaceSerializer(serializers.ModelSerializer):
             "job_title",
             "department",
             "job_description",
+            "expanded_job_description",
             "description",
             "reference_number",
             "status",
@@ -39,3 +40,24 @@ class RecruitmentWorkspaceSerializer(serializers.ModelSerializer):
             "updated_at",
         ]
         read_only_fields = ["id", "reference_number", "created_by", "created_at", "updated_at"]
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        # Job description is mandatory when creating a workspace.
+        if self.instance is None and "job_description" in self.fields:
+            self.fields["job_description"].required = True
+            self.fields["job_description"].allow_blank = False
+
+    @staticmethod
+    def validate_job_description(value):
+        cleaned = (value or "").strip()
+        if not cleaned:
+            raise serializers.ValidationError("Job description is required.")
+        return cleaned
+
+    @staticmethod
+    def validate_expanded_job_description(value):
+        cleaned = (value or "").strip()
+        if not cleaned:
+            raise serializers.ValidationError("Expanded job description cannot be blank.")
+        return cleaned
