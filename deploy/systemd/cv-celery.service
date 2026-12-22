@@ -1,0 +1,18 @@
+[Unit]
+Description=CV Intelligence Celery Worker
+After=network.target postgresql.service redis-server.service
+Wants=postgresql.service redis-server.service
+
+[Service]
+User=cvapp
+Group=cvapp
+WorkingDirectory=/opt/cv-intelligence/backend
+EnvironmentFile=/opt/cv-intelligence/backend/.env
+ExecStart=/opt/cv-intelligence/.venv/bin/celery -A config worker -l info --concurrency=2
+Restart=always
+RestartSec=5
+KillSignal=SIGTERM
+TimeoutStopSec=60
+
+[Install]
+WantedBy=multi-user.target

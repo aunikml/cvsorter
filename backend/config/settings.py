@@ -157,6 +157,14 @@ CORS_ALLOWED_ORIGINS = _env_list(
 )
 CORS_ALLOW_CREDENTIALS = True
 
+# Reverse-proxy / HTTPS deployment settings (Nginx -> Gunicorn)
+# Example production values: CSRF_TRUSTED_ORIGINS=https://cv.example.com
+CSRF_TRUSTED_ORIGINS = _env_list("CSRF_TRUSTED_ORIGINS", [])
+SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
+SESSION_COOKIE_SECURE = _env_bool("SESSION_COOKIE_SECURE", default=False)
+CSRF_COOKIE_SECURE = _env_bool("CSRF_COOKIE_SECURE", default=False)
+SECURE_SSL_REDIRECT = _env_bool("SECURE_SSL_REDIRECT", default=False)
+
 # Enforce authentication + RBAC by default (override with REQUIRE_API_AUTH=False only for isolated tests)
 REQUIRE_API_AUTH = _env_bool("REQUIRE_API_AUTH", default=True)
 

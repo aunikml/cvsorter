@@ -33,6 +33,12 @@ backend/logs/
 celerybeat-schedule*
 celerybeat.pid
 
+# Private deployment bundles (CV files / DB fixtures) — never commit
+deploy_artifacts/
+*.tar.gz
+*.fixture.json
+data_fixture.json
+
 # Node / Frontend
 frontend/node_modules/
 frontend/dist/
