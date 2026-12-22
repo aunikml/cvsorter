@@ -57,8 +57,11 @@ jobs:
     needs: [backend-tests, frontend-build]
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    env:
+      DEPLOY_CONFIGURED: ${{ secrets.VM_HOST != '' && secrets.SSH_PRIVATE_KEY != '' }}
     steps:
       - name: Deploy to Ubuntu VM over SSH
+        if: env.DEPLOY_CONFIGURED == 'true'
         uses: appleboy/ssh-action@v1
         with:
           host: ${{ secrets.VM_HOST }}
