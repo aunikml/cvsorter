@@ -173,7 +173,7 @@ export default function CandidateDirectoryPage() {
                         onClick={() => setSelectedCandidate(cand)}
                         sx={{ cursor: 'pointer' }}
                       >
-                        <TableCell sx={{ fontWeight: 600 }}>{cand.full_name}</TableCell>
+                        <TableCell sx={{ fontWeight: 500 }}>{cand.full_name}</TableCell>
                         <TableCell>{cand.email || '—'}</TableCell>
                         <TableCell align="center">{cand.document_count ?? 0}</TableCell>
                         <TableCell>

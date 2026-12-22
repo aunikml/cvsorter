@@ -116,7 +116,7 @@ export default function WorkspaceJobDescriptionEditor({ workspace, canEdit, onUp
               variant="outlined"
               color={savedExpanded ? 'primary' : 'default'}
               label={savedExpanded ? 'AI-Expanded' : 'Not expanded yet'}
-              sx={{ fontWeight: 600 }}
+              sx={{ fontWeight: 500 }}
             />
           </Stack>
 
@@ -132,8 +132,8 @@ export default function WorkspaceJobDescriptionEditor({ workspace, canEdit, onUp
             sx={{
               p: 2,
               borderRadius: 2,
-              border: '1px solid #E2E8F0',
-              backgroundColor: '#F8FAFC',
+              border: '1px solid #E8E8E8',
+              backgroundColor: '#F8F8F8',
             }}
           >
             <Typography variant="caption" sx={{ fontWeight: 700, color: 'text.secondary' }}>
@@ -195,7 +195,7 @@ export default function WorkspaceJobDescriptionEditor({ workspace, canEdit, onUp
                 {regenerating ? 'Expanding with AI...' : 'Regenerate with AI'}
               </Button>
               {isDirty && (
-                <Typography variant="caption" color="warning.main" sx={{ fontWeight: 600 }}>
+                <Typography variant="caption" color="warning.main" sx={{ fontWeight: 500 }}>
                   Unsaved changes
                 </Typography>
               )}

@@ -217,8 +217,8 @@ export default function DashboardLayout() {
               py: 1.25,
               mb: 1.5,
               borderRadius: 2,
-              backgroundColor: '#F8FAFC',
-              border: '1px solid #E2E8F0',
+              backgroundColor: '#F8F8F8',
+              border: '1px solid #E8E8E8',
             }}
           >
             <Typography
@@ -248,9 +248,10 @@ export default function DashboardLayout() {
                     borderRadius: 2,
                     mb: 0.5,
                     '&.Mui-selected': {
-                      backgroundColor: 'rgba(30, 58, 95, 0.08)',
-                      color: 'primary.main',
+                      backgroundColor: 'rgba(255, 81, 0, 0.10)',
+                      color: 'primary.dark',
                       '& .MuiListItemIcon-root': { color: 'primary.main' },
+                      '&:hover': { backgroundColor: 'rgba(255, 81, 0, 0.14)' },
                     },
                   }}
                 >
@@ -261,7 +262,7 @@ export default function DashboardLayout() {
                     primary={item.label}
                     primaryTypographyProps={{
                       fontSize: '0.875rem',
-                      fontWeight: active ? 600 : 500,
+                      fontWeight: active ? 700 : 500,
                     }}
                   />
                 </ListItemButton>
@@ -285,9 +286,10 @@ export default function DashboardLayout() {
                   borderRadius: 2,
                   mb: 0.5,
                   '&.Mui-selected': {
-                    backgroundColor: 'rgba(30, 58, 95, 0.08)',
-                    color: 'primary.main',
+                    backgroundColor: 'rgba(255, 81, 0, 0.10)',
+                    color: 'primary.dark',
                     '& .MuiListItemIcon-root': { color: 'primary.main' },
+                    '&:hover': { backgroundColor: 'rgba(255, 81, 0, 0.14)' },
                   },
                 }}
               >
@@ -298,7 +300,7 @@ export default function DashboardLayout() {
                   primary={item.label}
                   primaryTypographyProps={{
                     fontSize: '0.875rem',
-                    fontWeight: active ? 600 : 500,
+                    fontWeight: active ? 700 : 500,
                   }}
                 />
               </ListItemButton>
@@ -309,7 +311,7 @@ export default function DashboardLayout() {
 
       <Divider />
       <Box sx={{ p: 2 }}>
-        <Typography variant="caption" color="text.primary" sx={{ fontWeight: 600 }} display="block">
+        <Typography variant="caption" color="text.primary" sx={{ fontWeight: 500 }} display="block">
           {user?.username || 'Signed In'}
         </Typography>
         <Typography variant="caption" color="text.secondary" sx={{ textTransform: 'capitalize' }}>
@@ -328,7 +330,7 @@ export default function DashboardLayout() {
         sx={{
           width: { md: `calc(100% - ${DRAWER_WIDTH}px)` },
           ml: { md: `${DRAWER_WIDTH}px` },
-          borderBottom: '1px solid #E2E8F0',
+          borderBottom: '1px solid #E8E8E8',
           borderTop: 0,
           borderLeft: 0,
           borderRight: 0,
@@ -396,7 +398,7 @@ export default function DashboardLayout() {
             '& .MuiDrawer-paper': {
               width: DRAWER_WIDTH,
               boxSizing: 'border-box',
-              borderRight: '1px solid #E2E8F0',
+              borderRight: '1px solid #E8E8E8',
               borderRadius: 0,
               boxShadow: 'none',
             },

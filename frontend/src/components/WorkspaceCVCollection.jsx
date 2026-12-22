@@ -326,7 +326,7 @@ export default function WorkspaceCVCollection({ workspaceId, refreshKey = 0, onM
             sx={{
               mt: 2,
               pt: 2,
-              borderTop: '1px solid #E2E8F0',
+              borderTop: '1px solid #E8E8E8',
             }}
           >
             <Typography variant="subtitle2">

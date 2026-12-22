@@ -158,8 +158,8 @@ export default function UploadPage() {
             cursor: 'pointer',
             borderStyle: 'dashed',
             borderWidth: 2,
-            borderColor: isDragging ? 'primary.main' : '#CBD5E1',
-            backgroundColor: isDragging ? 'rgba(30, 58, 95, 0.04)' : '#FFFFFF',
+            borderColor: isDragging ? 'primary.main' : '#ADAFB2',
+            backgroundColor: isDragging ? 'rgba(255, 81, 0, 0.05)' : '#FFFFFF',
             transition: 'border-color 0.2s ease, background-color 0.2s ease',
           }}
         >

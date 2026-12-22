@@ -27,7 +27,7 @@ function HealthRow({ label, ok, detail }) {
       sx={{ py: 1 }}
     >
       <Box>
-        <Typography variant="body2" sx={{ fontWeight: 600, color: 'text.primary' }}>
+        <Typography variant="body2" sx={{ fontWeight: 500, color: 'text.primary' }}>
           {label}
         </Typography>
         {detail && (

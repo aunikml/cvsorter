@@ -53,8 +53,8 @@ function renderInlineTokens(text) {
             borderRadius: 1,
             fontSize: '0.82em',
             fontFamily: 'monospace',
-            backgroundColor: '#F1F5F9',
-            border: '1px solid #E2E8F0',
+            backgroundColor: '#F3F3F3',
+            border: '1px solid #E8E8E8',
           }}
         >
           {part.slice(1, -1)}
@@ -105,7 +105,7 @@ export default function FormattedMarkdownText({ content, sx }) {
           return (
             <Box
               key={idx}
-              sx={{ borderBottom: '1px solid #E2E8F0', my: 0.5 }}
+              sx={{ borderBottom: '1px solid #E8E8E8', my: 0.5 }}
             />
           );
         }

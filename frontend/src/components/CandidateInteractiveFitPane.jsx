@@ -41,21 +41,21 @@ const QA_STARTERS = [
  * 2D interaction keyframes (steady-state "AI flagging" motion)
  * ------------------------------------------------------------------------- */
 const spotlightSweep = keyframes`
-  0% { background-position: 100% 0; box-shadow: 0 0 0 0 rgba(21, 128, 61, 0); }
+  0% { background-position: 100% 0; box-shadow: 0 0 0 0 rgba(63, 122, 30, 0); }
   55% { background-position: 0% 0; }
-  70% { box-shadow: 0 0 0 5px rgba(21, 128, 61, 0.18); }
-  100% { background-position: 0% 0; box-shadow: 0 0 0 0 rgba(21, 128, 61, 0); }
+  70% { box-shadow: 0 0 0 5px rgba(63, 122, 30, 0.18); }
+  100% { background-position: 0% 0; box-shadow: 0 0 0 0 rgba(63, 122, 30, 0); }
 `;
 
 const termFlash = keyframes`
-  0% { background-color: #FDE68A; box-shadow: 0 0 0 3px rgba(253, 224, 71, 0.35); }
-  100% { background-color: rgba(30, 58, 95, 0.12); box-shadow: 0 0 0 0 rgba(253, 224, 71, 0); }
+  0% { background-color: #FDECB8; box-shadow: 0 0 0 3px rgba(253, 185, 19, 0.35); }
+  100% { background-color: rgba(255, 81, 0, 0.14); box-shadow: 0 0 0 0 rgba(253, 185, 19, 0); }
 `;
 
 const competencyPulse = keyframes`
-  0% { box-shadow: 0 0 0 0 rgba(21, 128, 61, 0.55); }
-  70% { box-shadow: 0 0 0 6px rgba(21, 128, 61, 0); }
-  100% { box-shadow: 0 0 0 0 rgba(21, 128, 61, 0); }
+  0% { box-shadow: 0 0 0 0 rgba(63, 122, 30, 0.55); }
+  70% { box-shadow: 0 0 0 6px rgba(63, 122, 30, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(63, 122, 30, 0); }
 `;
 
 const missingBlink = keyframes`
@@ -65,7 +65,7 @@ const missingBlink = keyframes`
 `;
 
 const sectionScan = keyframes`
-  0% { background-color: rgba(220, 252, 231, 0.95); box-shadow: inset 0 0 0 2px rgba(21, 128, 61, 0.25); }
+  0% { background-color: rgba(238, 247, 227, 0.95); box-shadow: inset 0 0 0 2px rgba(63, 122, 30, 0.25); }
   100% { background-color: #FFFFFF; box-shadow: none; }
 `;
 
@@ -126,7 +126,7 @@ function TypingDots() {
             width: 5,
             height: 5,
             borderRadius: '50%',
-            backgroundColor: '#475569',
+            backgroundColor: '#5F6E78',
             animation: `${typingBounce} 1s ease-in-out infinite`,
             animationDelay: `${i * 0.15}s`,
           }}
@@ -177,12 +177,12 @@ function HighlightedText({
               key={`quote-${idx}-${spotlightNonce}`}
               data-cv-spotlight="true"
               sx={{
-                color: '#0F172A',
+                color: '#455560',
                 px: 0.5,
                 borderRadius: 0.75,
                 fontWeight: 700,
                 backgroundImage:
-                  'linear-gradient(90deg, #BBF7D0 0%, #86EFAC 50%, transparent 50%, transparent 100%)',
+                  'linear-gradient(90deg, #D9EFBD 0%, #A9D96B 50%, transparent 50%, transparent 100%)',
                 backgroundSize: '200% 100%',
                 backgroundPosition: '100% 0',
                 backgroundRepeat: 'no-repeat',
@@ -200,11 +200,11 @@ function HighlightedText({
               key={`term-${idx}-${flashNonce}`}
               data-cv-term="true"
               sx={{
-                backgroundColor: 'rgba(30, 58, 95, 0.12)',
-                color: '#1E3A5F',
+                backgroundColor: 'rgba(255, 81, 0, 0.14)',
+                color: '#455560',
                 px: 0.35,
                 borderRadius: 0.5,
-                fontWeight: 600,
+                fontWeight: 500,
                 animation: flashNonce ? `${termFlash} 0.9s ease-out` : 'none',
               }}
             >
@@ -451,7 +451,7 @@ export default function CandidateInteractiveFitPane({
           px: { xs: 2, sm: 3 },
           py: 1.5,
           backgroundColor: '#FFFFFF',
-          borderBottom: '1px solid #E2E8F0',
+          borderBottom: '1px solid #E8E8E8',
           display: 'flex',
           flexWrap: 'wrap',
           alignItems: 'center',
@@ -504,7 +504,7 @@ export default function CandidateInteractiveFitPane({
                     position: 'absolute',
                     inset: -3,
                     borderRadius: '999px',
-                    border: '2px solid #15803D',
+                    border: '2px solid #3F7A1E',
                     pointerEvents: 'none',
                     animation: `${ringBurst} 0.8s ease-out both`,
                   }}
@@ -597,9 +597,9 @@ export default function CandidateInteractiveFitPane({
               height: { xs: '46%', lg: '100%' },
               display: 'flex',
               flexDirection: 'column',
-              borderRight: { lg: '1px solid #E2E8F0' },
-              borderBottom: { xs: '1px solid #E2E8F0', lg: 'none' },
-              backgroundColor: '#F8FAFC',
+              borderRight: { lg: '1px solid #E8E8E8' },
+              borderBottom: { xs: '1px solid #E8E8E8', lg: 'none' },
+              backgroundColor: '#F8F8F8',
               overflow: 'hidden',
             }}
           >
@@ -608,7 +608,7 @@ export default function CandidateInteractiveFitPane({
                 px: 2.25,
                 py: 1.25,
                 backgroundColor: '#FFFFFF',
-                borderBottom: '1px solid #E2E8F0',
+                borderBottom: '1px solid #E8E8E8',
                 flexShrink: 0,
               }}
             >
@@ -691,21 +691,21 @@ export default function CandidateInteractiveFitPane({
                               borderRadius: 999,
                               border: '1px solid',
                               borderColor: comp.matched
-                                ? 'rgba(21, 128, 61, 0.35)'
-                                : 'rgba(180, 83, 9, 0.35)',
+                                ? 'rgba(63, 122, 30, 0.35)'
+                                : 'rgba(138, 90, 0, 0.35)',
                               backgroundColor: comp.matched
-                                ? 'rgba(220, 252, 231, 0.55)'
-                                : 'rgba(254, 243, 199, 0.6)',
-                              color: comp.matched ? '#166534' : '#92400E',
+                                ? 'rgba(238, 247, 227, 0.55)'
+                                : 'rgba(255, 244, 214, 0.6)',
+                              color: comp.matched ? '#2F5E16' : '#6F4A00',
                               cursor: comp.matched ? 'pointer' : 'default',
                               fontSize: '0.7rem',
-                              fontWeight: 600,
+                              fontWeight: 500,
                               whiteSpace: 'nowrap',
                               transition: 'transform 0.15s ease, box-shadow 0.15s ease',
                               '&:hover': comp.matched
                                 ? {
                                     transform: 'translateY(-1px)',
-                                    boxShadow: '0 2px 6px rgba(15, 23, 42, 0.08)',
+                                    boxShadow: '0 2px 6px rgba(69, 85, 96, 0.10)',
                                   }
                                 : undefined,
                             }}
@@ -716,7 +716,7 @@ export default function CandidateInteractiveFitPane({
                                 width: 6,
                                 height: 6,
                                 borderRadius: '50%',
-                                backgroundColor: comp.matched ? '#15803D' : '#B45309',
+                                backgroundColor: comp.matched ? '#3F7A1E' : '#8A5A00',
                                 animation: comp.matched
                                   ? `${competencyPulse} 2.2s ease-out infinite`
                                   : `${missingBlink} 0.55s ease-in-out 3`,
@@ -753,11 +753,11 @@ export default function CandidateInteractiveFitPane({
                       sx={{
                         p: 2,
                         borderRadius: 2.5,
-                        borderColor: '#E2E8F0',
+                        borderColor: '#E8E8E8',
                         backgroundColor: '#FFFFFF',
                         ...(flagged
                           ? {
-                              borderLeft: '3px solid #15803D',
+                              borderLeft: '3px solid #3F7A1E',
                               animation: `${sectionScan} 1.1s ease-out both`,
                               animationDelay: `${Math.min(secIdx * 60, 300)}ms`,
                             }
@@ -766,7 +766,7 @@ export default function CandidateInteractiveFitPane({
                     >
                       <Typography
                         variant="subtitle2"
-                        sx={{ fontWeight: 700, color: 'primary.main', mb: 0.75 }}
+                        sx={{ fontWeight: 700, color: 'text.primary', mb: 0.75 }}
                       >
                         {sec.title}
                       </Typography>
@@ -808,13 +808,13 @@ export default function CandidateInteractiveFitPane({
                   sx={{
                     p: 1.75,
                     borderRadius: 2.5,
-                    backgroundColor: 'rgba(30, 58, 95, 0.05)',
-                    border: '1px solid rgba(30, 58, 95, 0.16)',
+                    backgroundColor: 'rgba(255, 81, 0, 0.06)',
+                    border: '1px solid rgba(255, 81, 0, 0.25)',
                   }}
                 >
                   <Stack direction="row" spacing={1} alignItems="center" sx={{ mb: 0.5 }}>
                     <AutoAwesomeOutlinedIcon fontSize="small" color="primary" />
-                    <Typography variant="subtitle2" sx={{ fontWeight: 700, color: 'primary.main' }}>
+                    <Typography variant="subtitle2" sx={{ fontWeight: 700, color: 'text.primary' }}>
                       JD Fit Summary — {data?.workspace?.job_title}
                     </Typography>
                   </Stack>
@@ -854,10 +854,10 @@ export default function CandidateInteractiveFitPane({
                               p: 1.5,
                               borderRadius: 2,
                               cursor: 'pointer',
-                              borderColor: '#E2E8F0',
+                              borderColor: '#E8E8E8',
                               '&:hover': {
                                 borderColor: 'primary.main',
-                                backgroundColor: '#F8FAFC',
+                                backgroundColor: '#F8F8F8',
                               },
                             }}
                           >
@@ -890,7 +890,7 @@ export default function CandidateInteractiveFitPane({
                                 direction="row"
                                 spacing={0.5}
                                 alignItems="center"
-                                sx={{ mt: 0.75, color: 'primary.main' }}
+                                sx={{ mt: 0.75, color: 'primary.dark' }}
                               >
                                 <ArrowForwardOutlinedIcon sx={{ fontSize: 13 }} />
                                 <Typography variant="caption" sx={{ fontStyle: 'italic' }}>
@@ -948,10 +948,10 @@ export default function CandidateInteractiveFitPane({
                               p: 1.5,
                               borderRadius: 2,
                               cursor: 'pointer',
-                              borderColor: '#E2E8F0',
+                              borderColor: '#E8E8E8',
                               '&:hover': {
                                 borderColor: 'secondary.main',
-                                backgroundColor: '#F8FAFC',
+                                backgroundColor: '#F8F8F8',
                               },
                             }}
                           >
@@ -1033,9 +1033,9 @@ export default function CandidateInteractiveFitPane({
                             borderRadius: 2,
                             alignSelf: m.role === 'user' ? 'flex-end' : 'flex-start',
                             maxWidth: '92%',
-                            backgroundColor: m.role === 'user' ? 'primary.main' : '#F8FAFC',
+                            backgroundColor: m.role === 'user' ? 'primary.main' : '#F8F8F8',
                             color: m.role === 'user' ? '#FFFFFF' : 'text.primary',
-                            border: m.role === 'user' ? 'none' : '1px solid #E2E8F0',
+                            border: m.role === 'user' ? 'none' : '1px solid #E8E8E8',
                           }}
                         >
                           {m.role === 'user' ? (
@@ -1066,8 +1066,8 @@ export default function CandidateInteractiveFitPane({
               <Box
                 sx={{
                   p: 1.5,
-                  borderTop: '1px solid #E2E8F0',
-                  backgroundColor: '#F8FAFC',
+                  borderTop: '1px solid #E8E8E8',
+                  backgroundColor: '#F8F8F8',
                   flexShrink: 0,
                 }}
               >

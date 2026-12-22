@@ -265,7 +265,7 @@ export default function WorkspaceUploadTabs({ workspaceId, onIntakeComplete }) {
             setActiveTab(val);
             setError('');
           }}
-          sx={{ borderBottom: '1px solid #E2E8F0', mb: 3 }}
+          sx={{ borderBottom: '1px solid #E8E8E8', mb: 3 }}
         >
           <Tab label="1. Individual Upload" />
           <Tab label="2. Bulk Upload" />
@@ -309,7 +309,7 @@ export default function WorkspaceUploadTabs({ workspaceId, onIntakeComplete }) {
                   }}
                   sx={{
                     p: 3,
-                    border: '2px dashed #CBD5E1',
+                    border: '2px dashed #ADAFB2',
                     borderRadius: 2,
                     textAlign: 'center',
                     cursor: 'pointer',
@@ -395,7 +395,7 @@ export default function WorkspaceUploadTabs({ workspaceId, onIntakeComplete }) {
                   }}
                   sx={{
                     p: 3,
-                    border: '2px dashed #CBD5E1',
+                    border: '2px dashed #ADAFB2',
                     borderRadius: 2,
                     textAlign: 'center',
                     cursor: 'pointer',

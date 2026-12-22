@@ -187,7 +187,7 @@ export default function WorkspacesPage() {
                         <Typography variant="caption" color="text.secondary">
                           {total} CV{total === 1 ? '' : 's'} ({processed} processed)
                         </Typography>
-                        <Typography variant="caption" sx={{ fontWeight: 600 }}>
+                        <Typography variant="caption" sx={{ fontWeight: 500 }}>
                           {progressPct}%
                         </Typography>
                       </Stack>

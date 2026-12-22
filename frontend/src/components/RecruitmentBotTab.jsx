@@ -661,7 +661,7 @@ export default function RecruitmentBotTab({ workspace }) {
         display: 'flex',
         flexDirection: 'column',
         overflow: 'hidden',
-        backgroundColor: '#F8FAFC',
+        backgroundColor: '#F8F8F8',
       }}
     >
       {/* FULL-PAGE TOP CONVERSATION HEADER BAR */}
@@ -670,7 +670,7 @@ export default function RecruitmentBotTab({ workspace }) {
           px: { xs: 2, sm: 3 },
           py: 1.25,
           backgroundColor: '#FFFFFF',
-          borderBottom: '1px solid #E2E8F0',
+          borderBottom: '1px solid #E8E8E8',
           display: 'flex',
           flexWrap: 'wrap',
           alignItems: 'center',
@@ -702,7 +702,7 @@ export default function RecruitmentBotTab({ workspace }) {
               <Typography
                 variant="caption"
                 color="text.secondary"
-                sx={{ fontWeight: 600, display: { xs: 'none', md: 'inline' } }}
+                sx={{ fontWeight: 500, display: { xs: 'none', md: 'inline' } }}
               >
                 Pull Best:
               </Typography>
@@ -716,7 +716,7 @@ export default function RecruitmentBotTab({ workspace }) {
                         : 'outlined'
                     }
                     onClick={() => handlePullBest(val)}
-                    sx={{ px: 1.25, minWidth: 38, fontWeight: 600 }}
+                    sx={{ px: 1.25, minWidth: 38, fontWeight: 500 }}
                   >
                     {val}
                   </Button>
@@ -803,13 +803,13 @@ export default function RecruitmentBotTab({ workspace }) {
                             p: 2,
                             height: '100%',
                             cursor: canQueryBot ? 'pointer' : 'default',
-                            border: '1px solid #E2E8F0',
+                            border: '1px solid #E8E8E8',
                             transition: 'all 0.15s ease',
                             '&:hover': canQueryBot
                               ? {
                                   borderColor: 'primary.main',
                                   backgroundColor: '#FFFFFF',
-                                  boxShadow: '0 4px 14px rgba(15, 23, 42, 0.06)',
+                                  boxShadow: '0 4px 14px rgba(69, 85, 96, 0.08)',
                                 }
                               : undefined,
                           }}
@@ -885,7 +885,7 @@ export default function RecruitmentBotTab({ workspace }) {
                               borderRadius: 3,
                               backgroundColor: isUser ? 'primary.main' : '#FFFFFF',
                               color: isUser ? '#FFFFFF' : 'text.primary',
-                              border: isUser ? 'none' : '1px solid #E2E8F0',
+                              border: isUser ? 'none' : '1px solid #E8E8E8',
                             }}
                           >
                             {isUser ? (
@@ -923,7 +923,7 @@ export default function RecruitmentBotTab({ workspace }) {
                                 height: 32,
                                 borderRadius: 2,
                                 flexShrink: 0,
-                                backgroundColor: '#E2E8F0',
+                                backgroundColor: '#E8E8E8',
                                 color: 'text.primary',
                                 display: 'flex',
                                 alignItems: 'center',
@@ -993,7 +993,7 @@ export default function RecruitmentBotTab({ workspace }) {
                           px: 2.25,
                           py: 1.5,
                           borderRadius: 3,
-                          border: '1px solid #E2E8F0',
+                          border: '1px solid #E8E8E8',
                           backgroundColor: '#FFFFFF',
                         }}
                       >
@@ -1015,7 +1015,7 @@ export default function RecruitmentBotTab({ workspace }) {
             <Box
               sx={{
                 backgroundColor: '#FFFFFF',
-                borderTop: '1px solid #E2E8F0',
+                borderTop: '1px solid #E8E8E8',
                 px: { xs: 2, sm: 3.5 },
                 py: 1.75,
                 flexShrink: 0,
@@ -1058,7 +1058,7 @@ export default function RecruitmentBotTab({ workspace }) {
                     sx={{
                       '& .MuiOutlinedInput-root': {
                         borderRadius: 3,
-                        backgroundColor: '#F8FAFC',
+                        backgroundColor: '#F8F8F8',
                       },
                     }}
                   />
@@ -1082,7 +1082,7 @@ export default function RecruitmentBotTab({ workspace }) {
           <Box
             sx={{
               width: { xs: '100%', md: 430, lg: 470 },
-              borderLeft: '1px solid #E2E8F0',
+              borderLeft: '1px solid #E8E8E8',
               backgroundColor: '#FFFFFF',
               display: 'flex',
               flexDirection: 'column',
@@ -1094,7 +1094,7 @@ export default function RecruitmentBotTab({ workspace }) {
               sx={{
                 px: 2.25,
                 py: 1.5,
-                borderBottom: '1px solid #E2E8F0',
+                borderBottom: '1px solid #E8E8E8',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'space-between',
@@ -1152,13 +1152,13 @@ export default function RecruitmentBotTab({ workspace }) {
                         p: 1.75,
                         borderRadius: 2.5,
                         cursor: 'pointer',
-                        borderColor: checked ? 'primary.main' : '#E2E8F0',
+                        borderColor: checked ? 'primary.main' : '#E8E8E8',
                         borderWidth: 1,
-                        backgroundColor: checked ? 'rgba(30, 58, 95, 0.03)' : '#FFFFFF',
+                        backgroundColor: checked ? 'rgba(255, 81, 0, 0.04)' : '#FFFFFF',
                         transition: 'all 0.15s ease',
                         '&:hover': {
                           borderColor: 'primary.main',
-                          boxShadow: '0 4px 12px rgba(15, 23, 42, 0.06)',
+                          boxShadow: '0 4px 12px rgba(69, 85, 96, 0.08)',
                         },
                       }}
                     >
@@ -1181,7 +1181,7 @@ export default function RecruitmentBotTab({ workspace }) {
                               }
                             }}
                           />
-                          <Typography variant="subtitle2" sx={{ fontWeight: 800, color: 'primary.main' }}>
+                          <Typography variant="subtitle2" sx={{ fontWeight: 700, color: 'primary.dark' }}>
                             #{row.rank}
                           </Typography>
                           <Typography variant="subtitle2" sx={{ fontWeight: 700 }} noWrap>
@@ -1230,7 +1230,7 @@ export default function RecruitmentBotTab({ workspace }) {
                                 mx: -0.4,
                                 borderRadius: 0.75,
                                 backgroundImage:
-                                  'linear-gradient(90deg, rgba(134, 239, 172, 0.55) 0%, rgba(134, 239, 172, 0.1) 100%)',
+                                  'linear-gradient(90deg, rgba(141, 198, 63, 0.45) 0%, rgba(141, 198, 63, 0.10) 100%)',
                                 backgroundRepeat: 'no-repeat',
                                 backgroundSize: '0% 100%',
                                 animation: `${strengthFlag} 0.55s ease-out forwards`,
@@ -1277,7 +1277,7 @@ export default function RecruitmentBotTab({ workspace }) {
                         <Typography
                           variant="caption"
                           color="primary.main"
-                          sx={{ fontWeight: 600, display: 'inline-flex', alignItems: 'center', gap: 0.5 }}
+                          sx={{ fontWeight: 500, display: 'inline-flex', alignItems: 'center', gap: 0.5 }}
                         >
                           Inspect CV & JD Fit <OpenInNewOutlinedIcon sx={{ fontSize: 13 }} />
                         </Typography>

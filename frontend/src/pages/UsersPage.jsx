@@ -182,7 +182,7 @@ export default function UsersPage() {
                   const isSelf = currentUser?.id === u.id;
                   return (
                     <TableRow key={u.id} hover>
-                      <TableCell sx={{ fontWeight: 600 }}>
+                      <TableCell sx={{ fontWeight: 500 }}>
                         {u.username} {isSelf ? '(You)' : ''}
                       </TableCell>
                       <TableCell>

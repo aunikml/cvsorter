@@ -345,8 +345,8 @@ export default function DocumentDetailPage() {
               sx={{
                 p: 2.5,
                 borderRadius: 2,
-                backgroundColor: '#F8FAFC',
-                border: '1px solid #E2E8F0',
+                backgroundColor: '#F8F8F8',
+                border: '1px solid #E8E8E8',
                 whiteSpace: 'pre-wrap',
                 wordBreak: 'break-word',
                 fontFamily: '"JetBrains Mono", Consolas, monospace',
@@ -381,8 +381,8 @@ export default function DocumentDetailPage() {
                   sx={{
                     p: 1.5,
                     borderRadius: 2,
-                    border: '1px solid #E2E8F0',
-                    backgroundColor: '#F8FAFC',
+                    border: '1px solid #E8E8E8',
+                    backgroundColor: '#F8F8F8',
                   }}
                 >
                   <Stack direction="row" justifyContent="space-between" alignItems="center">
@@ -417,7 +417,7 @@ export default function DocumentDetailPage() {
                   <Typography variant="caption" color="text.secondary">
                     Embedding Model
                   </Typography>
-                  <Typography variant="subtitle1" sx={{ fontWeight: 600 }}>
+                  <Typography variant="subtitle1" sx={{ fontWeight: 500 }}>
                     {emb.embedding_model || '—'}
                   </Typography>
                 </Grid>
@@ -425,7 +425,7 @@ export default function DocumentDetailPage() {
                   <Typography variant="caption" color="text.secondary">
                     Dimensions
                   </Typography>
-                  <Typography variant="subtitle1" sx={{ fontWeight: 600 }}>
+                  <Typography variant="subtitle1" sx={{ fontWeight: 500 }}>
                     {emb.embedding_dimensions || '—'}
                   </Typography>
                 </Grid>
@@ -433,7 +433,7 @@ export default function DocumentDetailPage() {
                   <Typography variant="caption" color="text.secondary">
                     Total Chunks
                   </Typography>
-                  <Typography variant="subtitle1" sx={{ fontWeight: 600 }}>
+                  <Typography variant="subtitle1" sx={{ fontWeight: 500 }}>
                     {emb.chunk_count ?? 0}
                   </Typography>
                 </Grid>
@@ -441,7 +441,7 @@ export default function DocumentDetailPage() {
                   <Typography variant="caption" color="text.secondary">
                     Vectorized Chunks (pgvector)
                   </Typography>
-                  <Typography variant="subtitle1" sx={{ fontWeight: 600 }}>
+                  <Typography variant="subtitle1" sx={{ fontWeight: 500 }}>
                     {emb.vectorized_chunks ?? 0}
                   </Typography>
                 </Grid>
@@ -459,8 +459,8 @@ export default function DocumentDetailPage() {
                       sx={{
                         p: 1.5,
                         borderRadius: 2,
-                        border: '1px solid #E2E8F0',
-                        backgroundColor: '#F8FAFC',
+                        border: '1px solid #E8E8E8',
+                        backgroundColor: '#F8F8F8',
                       }}
                     >
                       <Stack direction="row" justifyContent="space-between" alignItems="center">

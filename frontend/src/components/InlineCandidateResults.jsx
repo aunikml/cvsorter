@@ -32,8 +32,8 @@ export default function InlineCandidateResults({ resultSet, workspaceId, backCon
         sx={{
           px: 1.75,
           py: 1.1,
-          backgroundColor: '#F8FAFC',
-          borderBottom: '1px solid #E2E8F0',
+          backgroundColor: '#F8F8F8',
+          borderBottom: '1px solid #E8E8E8',
           display: 'flex',
           flexWrap: 'wrap',
           alignItems: 'center',
@@ -54,7 +54,7 @@ export default function InlineCandidateResults({ resultSet, workspaceId, backCon
           size="small"
           variant="outlined"
           label={`${rows.length} candidates`}
-          sx={{ fontWeight: 600 }}
+          sx={{ fontWeight: 500 }}
         />
       </Box>
 
@@ -72,18 +72,18 @@ export default function InlineCandidateResults({ resultSet, workspaceId, backCon
               py: 1.1,
               textDecoration: 'none',
               color: 'inherit',
-              borderBottom: '1px solid #E2E8F0',
+              borderBottom: '1px solid #E8E8E8',
               transition: 'background-color 0.15s ease',
               '&:last-of-type': { borderBottom: 'none' },
               '&:hover': {
-                backgroundColor: '#F8FAFC',
+                backgroundColor: '#F8F8F8',
                 '& .cv-open-icon': { transform: 'translate(2px, -2px)' },
               },
             }}
           >
             <Typography
               variant="subtitle2"
-              sx={{ fontWeight: 800, color: 'primary.main', minWidth: 30, flexShrink: 0 }}
+              sx={{ fontWeight: 700, color: 'primary.dark', minWidth: 30, flexShrink: 0 }}
             >
               #{row.rank}
             </Typography>

@@ -199,7 +199,7 @@ export default function CandidateProfilePage() {
                     onChange={(_, val) => setSelectedDocIndex(val)}
                     variant="scrollable"
                     scrollButtons="auto"
-                    sx={{ borderBottom: '1px solid #E2E8F0', mb: 2 }}
+                    sx={{ borderBottom: '1px solid #E8E8E8', mb: 2 }}
                   >
                     {documents.map((doc) => (
                       <Tab
@@ -244,8 +244,8 @@ export default function CandidateProfilePage() {
                         sx={{
                           p: 2,
                           borderRadius: 2,
-                          backgroundColor: '#F8FAFC',
-                          border: '1px solid #E2E8F0',
+                          backgroundColor: '#F8F8F8',
+                          border: '1px solid #E8E8E8',
                           whiteSpace: 'pre-wrap',
                           wordBreak: 'break-word',
                           fontFamily: '"JetBrains Mono", Consolas, monospace',

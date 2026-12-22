@@ -18,6 +18,8 @@ import WorkspacePremiumOutlinedIcon from '@mui/icons-material/WorkspacePremiumOu
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import ExpandLessIcon from '@mui/icons-material/ExpandLess';
 
+import BRAC_IED from '../theme/brand';
+
 function BreakdownBlock({ title, icon, items, emptyText, accentColor, onItemClick }) {
   return (
     <Paper
@@ -26,7 +28,7 @@ function BreakdownBlock({ title, icon, items, emptyText, accentColor, onItemClic
         p: 2,
         height: '100%',
         borderRadius: 2.5,
-        borderColor: '#E2E8F0',
+        borderColor: '#E8E8E8',
         backgroundColor: '#FFFFFF',
       }}
     >
@@ -53,13 +55,13 @@ function BreakdownBlock({ title, icon, items, emptyText, accentColor, onItemClic
                 px: 0.5,
                 py: 0.25,
                 transition: 'background-color 0.15s',
-                '&:hover': onItemClick ? { backgroundColor: '#F1F5F9' } : undefined,
+                '&:hover': onItemClick ? { backgroundColor: '#F3F3F3' } : undefined,
               }}
             >
               <Stack direction="row" justifyContent="space-between" alignItems="flex-start" sx={{ mb: 0.3 }}>
                 <Typography
                   variant="caption"
-                  sx={{ fontWeight: 600, color: 'text.primary', pr: 1, lineHeight: 1.35 }}
+                  sx={{ fontWeight: 500, color: 'text.primary', pr: 1, lineHeight: 1.35 }}
                 >
                   {item.label}
                 </Typography>
@@ -73,7 +75,7 @@ function BreakdownBlock({ title, icon, items, emptyText, accentColor, onItemClic
                 sx={{
                   height: 6,
                   borderRadius: 3,
-                  backgroundColor: '#E2E8F0',
+                  backgroundColor: '#E8E8E8',
                   '& .MuiLinearProgress-bar': { backgroundColor: accentColor, borderRadius: 3 },
                 }}
               />
@@ -97,7 +99,7 @@ export default function CohortSummaryCard({
 }) {
   if (loading) {
     return (
-      <Paper sx={{ p: 2.5, borderRadius: 3, border: '1px solid #E2E8F0' }}>
+      <Paper sx={{ p: 2.5, borderRadius: 3, border: '1px solid #E8E8E8' }}>
         <Stack direction="row" spacing={1.5} alignItems="center">
           <CircularProgress size={18} />
           <Typography variant="body2" color="text.secondary">
@@ -120,7 +122,7 @@ export default function CohortSummaryCard({
       elevation={0}
       sx={{
         borderRadius: 3,
-        border: '1px solid #E2E8F0',
+        border: '1px solid #E8E8E8',
         backgroundColor: '#FFFFFF',
         overflow: 'hidden',
       }}
@@ -130,8 +132,8 @@ export default function CohortSummaryCard({
         sx={{
           px: 2.5,
           py: 1.5,
-          backgroundColor: '#F8FAFC',
-          borderBottom: expanded ? '1px solid #E2E8F0' : 'none',
+          backgroundColor: '#F8F8F8',
+          borderBottom: expanded ? '1px solid #E8E8E8' : 'none',
           display: 'flex',
           flexWrap: 'wrap',
           alignItems: 'center',
@@ -235,7 +237,7 @@ export default function CohortSummaryCard({
                 icon={<WorkspacePremiumOutlinedIcon fontSize="small" />}
                 items={summary.degree_mix}
                 emptyText="No degrees detected yet."
-                accentColor="#1E3A5F"
+                accentColor={BRAC_IED.colors.orange}
                 onItemClick={(label) =>
                   onQueryPrompt?.(`Find the best candidates holding a ${label} degree.`)
                 }
@@ -248,7 +250,7 @@ export default function CohortSummaryCard({
                 icon={<SchoolOutlinedIcon fontSize="small" />}
                 items={summary.qualification_mix}
                 emptyText="No fields of study parsed yet."
-                accentColor="#0F766E"
+                accentColor={BRAC_IED.colors.purple}
                 onItemClick={(label) =>
                   onQueryPrompt?.(`Show me strong candidates with an educational background in ${label}.`)
                 }
@@ -261,7 +263,7 @@ export default function CohortSummaryCard({
                 icon={<BusinessOutlinedIcon fontSize="small" />}
                 items={summary.organization_mix}
                 emptyText="Click 'Refine Mix with Gemini' to extract employer history."
-                accentColor="#0369A1"
+                accentColor={BRAC_IED.colors.blue}
                 onItemClick={(label) =>
                   onQueryPrompt?.(`Show me candidates who have worked at ${label}.`)
                 }
@@ -274,7 +276,7 @@ export default function CohortSummaryCard({
                 icon={<AccountBalanceOutlinedIcon fontSize="small" />}
                 items={summary.alma_mater_mix}
                 emptyText="Click 'Refine Mix with Gemini' to extract universities."
-                accentColor="#7C3AED"
+                accentColor={BRAC_IED.colors.green}
                 onItemClick={(label) =>
                   onQueryPrompt?.(`Find candidates who studied at ${label}.`)
                 }

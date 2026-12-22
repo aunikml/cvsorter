@@ -32,7 +32,7 @@ export default function StatusChip({ status, size = 'small' }) {
       color={cfg.color}
       size={size}
       variant="outlined"
-      sx={{ fontWeight: 600 }}
+      sx={{ fontWeight: 500 }}
     />
   );
 }

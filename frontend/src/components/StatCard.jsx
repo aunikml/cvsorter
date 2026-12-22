@@ -1,6 +1,14 @@
 import { Box, Paper, Stack, Typography } from '@mui/material';
 
-export default function StatCard({ title, value, subtitle, icon, accentColor = '#1E3A5F' }) {
+import BRAC_IED from '../theme/brand';
+
+export default function StatCard({
+  title,
+  value,
+  subtitle,
+  icon,
+  accentColor = BRAC_IED.colors.orange,
+}) {
   return (
     <Paper sx={{ p: 2.5, height: '100%' }}>
       <Stack direction="row" justifyContent="space-between" alignItems="flex-start" spacing={2}>

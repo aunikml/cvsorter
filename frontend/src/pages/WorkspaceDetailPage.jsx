@@ -36,6 +36,7 @@ import WorkspaceFormDialog from '../components/WorkspaceFormDialog';
 import WorkspaceJobDescriptionEditor from '../components/WorkspaceJobDescriptionEditor';
 import WorkspaceUploadTabs from '../components/WorkspaceUploadTabs';
 import RecruitmentBotTab from '../components/RecruitmentBotTab';
+import BRAC_IED from '../theme/brand';
 import { useAuth } from '../context/AuthContext';
 import { workspaceService } from '../services/api';
 
@@ -162,7 +163,7 @@ export default function WorkspaceDetailPage() {
                   title="Total CVs Received"
                   value={stats.total_cvs ?? 0}
                   icon={<DescriptionOutlinedIcon />}
-                  accentColor="#1E3A5F"
+                  accentColor={BRAC_IED.colors.orange}
                 />
               </Grid>
               <Grid size={{ xs: 12, sm: 6, md: 4, lg: 2 }}>
@@ -170,7 +171,7 @@ export default function WorkspaceDetailPage() {
                   title="Processed CVs"
                   value={stats.processed_cvs ?? 0}
                   icon={<CheckCircleOutlineIcon />}
-                  accentColor="#15803D"
+                  accentColor={BRAC_IED.colors.green}
                 />
               </Grid>
               <Grid size={{ xs: 12, sm: 6, md: 4, lg: 2 }}>
@@ -178,7 +179,7 @@ export default function WorkspaceDetailPage() {
                   title="Pending CVs"
                   value={stats.pending_cvs ?? 0}
                   icon={<HourglassEmptyOutlinedIcon />}
-                  accentColor="#B45309"
+                  accentColor={BRAC_IED.colors.yellow}
                 />
               </Grid>
               <Grid size={{ xs: 12, sm: 6, md: 4, lg: 2 }}>
@@ -186,7 +187,7 @@ export default function WorkspaceDetailPage() {
                   title="Failed CVs"
                   value={stats.failed_cvs ?? 0}
                   icon={<ErrorOutlineOutlinedIcon />}
-                  accentColor="#B91C1C"
+                  accentColor={BRAC_IED.colors.error}
                 />
               </Grid>
               <Grid size={{ xs: 12, sm: 6, md: 4, lg: 2 }}>
@@ -194,7 +195,7 @@ export default function WorkspaceDetailPage() {
                   title="Duplicate CVs"
                   value={stats.duplicate_cvs ?? 0}
                   icon={<ContentCopyOutlinedIcon />}
-                  accentColor="#0369A1"
+                  accentColor={BRAC_IED.colors.blue}
                 />
               </Grid>
               <Grid size={{ xs: 12, sm: 6, md: 4, lg: 2 }}>
@@ -202,7 +203,7 @@ export default function WorkspaceDetailPage() {
                   title="Candidates"
                   value={stats.total_candidates ?? 0}
                   icon={<PeopleOutlineIcon />}
-                  accentColor="#0F766E"
+                  accentColor={BRAC_IED.colors.purple}
                 />
               </Grid>
             </Grid>
@@ -271,7 +272,7 @@ export default function WorkspaceDetailPage() {
                           color="primary"
                           variant="outlined"
                           label="AI-Expanded"
-                          sx={{ height: 20, fontWeight: 600 }}
+                          sx={{ height: 20, fontWeight: 500 }}
                         />
                       )}
                     </Stack>

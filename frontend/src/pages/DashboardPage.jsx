@@ -29,6 +29,7 @@ import EmptyState from '../components/EmptyState';
 import PageTransition from '../components/PageTransition';
 import StatCard from '../components/StatCard';
 import StatusChip from '../components/StatusChip';
+import BRAC_IED from '../theme/brand';
 import { dashboardService } from '../services/api';
 
 const INITIAL_STATS = {
@@ -129,7 +130,7 @@ export default function DashboardPage() {
                 value={stats.total_candidates}
                 subtitle="Unique candidate records"
                 icon={<PeopleOutlineIcon />}
-                accentColor="#1E3A5F"
+                accentColor={BRAC_IED.colors.orange}
               />
             )}
           </Grid>
@@ -142,7 +143,7 @@ export default function DashboardPage() {
                 value={stats.total_documents}
                 subtitle="PDF & DOCX files"
                 icon={<DescriptionOutlinedIcon />}
-                accentColor="#0369A1"
+                accentColor={BRAC_IED.colors.pantone432}
               />
             )}
           </Grid>
@@ -155,7 +156,7 @@ export default function DashboardPage() {
                 value={stats.processed_documents}
                 subtitle="Markdown & chunks ready"
                 icon={<CheckCircleOutlineIcon />}
-                accentColor="#15803D"
+                accentColor={BRAC_IED.colors.green}
               />
             )}
           </Grid>
@@ -168,7 +169,7 @@ export default function DashboardPage() {
                 value={stats.pending_documents}
                 subtitle="Queued or running"
                 icon={<HourglassEmptyOutlinedIcon />}
-                accentColor="#B45309"
+                accentColor={BRAC_IED.colors.yellow}
               />
             )}
           </Grid>
@@ -181,7 +182,7 @@ export default function DashboardPage() {
                 value={stats.failed_documents}
                 subtitle="Requires inspection"
                 icon={<ErrorOutlineOutlinedIcon />}
-                accentColor="#B91C1C"
+                accentColor={BRAC_IED.colors.error}
               />
             )}
           </Grid>
@@ -254,8 +255,8 @@ export default function DashboardPage() {
                         sx={{
                           p: 1.5,
                           borderRadius: 2,
-                          border: '1px solid #E2E8F0',
-                          backgroundColor: '#F8FAFC',
+                          border: '1px solid #E8E8E8',
+                          backgroundColor: '#F8F8F8',
                         }}
                       >
                         <Stack
